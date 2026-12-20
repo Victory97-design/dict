@@ -1,0 +1,96 @@
+# This is to take a specific value from the series through condition
+import pandas as pd
+data = [50,70,58,66,60,50]
+v = pd.Series(data,index=["A","B","C","D","E","F"])
+print(v[v>=65])
+==========================================================
+
+# loc = To take a paarticular part from the series
+import pandas as pd
+data = {
+    "Name":"Bijay",
+    "Class":10,
+    "Roll":"7",
+    "Subject": "Py"
+}
+v = pd.Series(data)
+print(v.loc["Name"])
+
+==> print(v.loc["Name"]) means print(v.iloc[0]) Because Both returns the same value only in Series (Not in DataFrame)
+=======================================================
+
+
+
+import pandas as pd
+
+record = {
+    "Name": [],
+    "Age": [],
+    "Roll": [],
+    "Mark": []
+}
+
+for i in range(1, 3):
+    name = input("Enter Name: ")
+    age = int(input("Enter Age: "))
+    roll = int(input("Enter Roll: "))
+    mark = int(input("Marks in Computer: "))
+
+    record["Name"].append(name)
+    record["Age"].append(age)
+    record["Roll"].append(roll)
+    record["Mark"].append(mark)
+
+df = pd.DataFrame(record)
+
+print("\nComplete DataFrame:")
+print(df)
+
+more = df[df["Mark"] > 75]
+print("\nStudents scoring more than 75:")
+print(more)
+
+highest = df[df["Mark"] == df["Mark"].max()]
+print("\nStudent with highest marks:")
+print(highest)
+
+df.to_csv("students.csv", index=False)
+
+
+=====================================================
+# To edit the dictionary using loc
+import pandas as pd
+record = {
+    "Name":"Bijaya",
+    "Class":7,
+    "Roll": 8
+}
+store = pd.Series(record)
+store.loc["Class"] += 3; store.loc["Roll"] -= 1
+print(store)
+
+==> You can update by loc but without using variable, if you want only the values not the whole series, then u can do::
+
+import pandas as pd
+record = {
+    "Name":"Bijaya",
+    "Class":7,
+    "Roll": 8
+}
+
+store = pd.Series(record)
+store.loc["Class"]+=3
+c = store.loc["Class"]
+store.loc["Roll"]-=1
+r = store.loc["Roll"]
+
+print(f"Class: {c}")
+print(f"ROll: {r}")
+
+======================================================================================================
+
+
+
+
+
+
